@@ -231,8 +231,8 @@ body {
 <div id="page-form">
   <div class="header">
     <h1>🏥 中医体质自测</h1>
-    <p>46年执业老中医 · 双逻辑辨证</p>
-    <div class="sub">勾选身体信号 → 获取专属调理方案</div>
+    <p>46年执业老中医 · 温和体质分析</p>
+    <div class="sub">勾选您的身体感受 → 获取专属养生方案</div>
   </div>
 
   <div class="counter">已勾选 <span id="checkCount">0</span> 项信号</div>
@@ -500,7 +500,7 @@ body {
   </div>
 
   <div class="disclaimer">
-    ⚠️ 温馨提示：本内容仅为药食同源养生科普，不能替代医师诊断与临床治疗，身体持续不适请及时线下就医。
+    🌿 温馨提示：本测评结果仅供参考，旨在为您提供养生调理的参考方向。养生贵在坚持，给身体一点时间。
   </div>
 
   <div class="footer">
@@ -527,7 +527,7 @@ body {
     </div>
 
     <div class="result-card">
-      <h3>二、身体失衡原理解读</h3>
+      <h3>二、身体状况解读</h3>
       <div id="r-principle"></div>
     </div>
 
@@ -551,7 +551,7 @@ body {
     </div>
 
     <div class="disclaimer">
-      ⚠️ 温馨提示：本内容仅为药食同源养生科普，不能替代医师诊断与临床治疗，身体持续不适请及时线下就医。<br><br>
+      🌿 温馨提示：本测评结果仅供参考，旨在提供养生调理的参考方向。养生贵在坚持。<br><br>
       <strong>【吕勇军·健康+保险】</strong> 提供健康咨询与保险规划服务，欢迎咨询。
     </div>
 
@@ -702,31 +702,31 @@ function tcmAnalyze(symptoms) {
   var level = '';
   var levelDesc = '';
   if (symptoms.length <= 3) {
-    level = '轻度';
-    levelDesc = '身体刚开始发出信号，属于早期预警阶段，通过调整生活习惯和饮食调理可以很快改善。';
+    level = '萄芽期';
+    levelDesc = '身体刚刚开始与您对话，这些信号是提醒您可以做一些生活微调。稍微早睡一点、多喝点温水，身体就会给您正向反馈。';
   } else if (symptoms.length <= 7) {
-    level = '中度';
-    levelDesc = '身体已经持续发出多个信号，属于中期亚健康状态，需要引起重视，坚持调理才能改善。';
+    level = '调养期';
+    levelDesc = '身体正在通过多个信号告诉您：最近辛苦了！这其实是好事——身体在提醒您该照顾自己了。坚持温和调理，很快能找回好状态。';
   } else if (symptoms.length <= 12) {
-    level = '中重度';
-    levelDesc = '身体多个系统出现失调信号，属于较明显的亚健康状态，需要系统调理，持之以恒。';
+    level = '调理期';
+    levelDesc = '您对身体的感知很敏锐！这些信号说明身体需要更多关注，就像养花需要浇水和晒太阳。给自己一些时间，廱序渐进调整，一切都会好起来。';
   } else {
-    level = '重度';
-    levelDesc = '身体多个系统均出现明显信号，属于需要重点关注的亚健康状态，建议尽快就医检查。';
+    level = '关注期';
+    levelDesc = '身体很聪明，它在用多种方式提醒您。不用紧张——我们一步步来，先从改善睡眠和饮食入手，给身体一些时间和耐心。'; 
   }
 
   // ===== 结论部分 =====
   var conclusionHtml = `
     <p>根据您勾选的 <strong>${symptoms.length} 项</strong> 身体信号，综合辨证分析：</p>
-    <p style="margin:16px 0;padding:16px;background:#fef9e7;border-radius:12px;border-left:4px solid #c0392b;">
-      <strong style="color:#c0392b;font-size:18px;">${typeNames[mainType]} (${level})</strong><br>
-      ${subScore > 0 ? '<span style="color:#666;">兼夹：' + typeNames[subType] + '</span>' : ''}
+    <p style="margin:16px 0;padding:16px;background:#fef9e7;border-radius:12px;border-left:4px solid #B8860B;">
+      <strong style="color:#B8860B;font-size:18px;">${typeNames[mainType]} (${level})</strong><br>
+      ${subScore > 0 ? '<span style="color:#666;">伴随：' + typeNames[subType] + '</span>' : ''}
     </p>
     <p><strong>【形象理解】</strong></p>
     <p style="color:#666;line-height:1.8;">${typeMetaphor[mainType]}</p>
-    <p style="margin-top:12px;"><strong>【成因分析】</strong></p>
+    <p style="margin-top:12px;"><strong>【可能的原因】</strong></p>
     <p style="color:#666;line-height:1.8;">${typeCause[mainType]}</p>
-    <p style="margin-top:12px;"><strong>【程度说明】</strong></p>
+    <p style="margin-top:12px;"><strong>【现在状态】</strong></p>
     <p style="color:#666;line-height:1.8;">${levelDesc}</p>
   `;
 
@@ -779,7 +779,7 @@ function tcmAnalyze(symptoms) {
         '麦冬玉竹汤：滋阴润肺，清虚火'
       ],
       tea: '麦冬玉竹茶：麦冬10g+玉竹10g，沸水冲泡',
-      avoid: '忌辛辣燥热（辣椒、羊肉、韭菜），少喝酒'
+      avoid: '建议少食辛辣（辣椒、羊肉、韭菜），少喝酒'
     },
     yang: {
       title: '阳虚体质食疗方案',
@@ -790,7 +790,7 @@ function tcmAnalyze(symptoms) {
         '生姜红糖水：温胃散寒，适合胃寒者'
       ],
       tea: '生姜红茶：生姜3片+红茶5g，温阳散寒',
-      avoid: '忌生冷寒凉（冰饮、西瓜、螃蟹），注意腰腹保暖'
+      avoid: '建议少食生冷寒凉（冰饮、西瓜、螃蟹），注意腰腹保暖'
     },
     tan: {
       title: '痰湿体质食疗方案',
@@ -801,7 +801,7 @@ function tcmAnalyze(symptoms) {
         '白萝卜汤：化痰消食，理气宽中'
       ],
       tea: '陈皮茯苓茶：陈皮6g+茯苓10g，健脾祛湿',
-      avoid: '少吃肥甘厚味、甜腻食物，忌暴饮暴食'
+      avoid: '少吃肥甘厚味、甜腻食物，建议定时定量'
     },
     shi: {
       title: '湿热体质食疗方案',
@@ -812,7 +812,7 @@ function tcmAnalyze(symptoms) {
         '薏米冬瓜汤：健脾祛湿，利水消肿'
       ],
       tea: '菊花决明子茶：菊花10g+决明子10g，清肝泻火',
-      avoid: '忌辛辣燥热、肥甘厚味，戒烟酒'
+      avoid: '建议少食辛辣、肥甘厚味，戒烟酒'
     },
     gan: {
       title: '肝郁体质食疗方案',
@@ -823,7 +823,7 @@ function tcmAnalyze(symptoms) {
         '佛手瓜汤：疏肝理气，和胃止痛'
       ],
       tea: '玫瑰花茶：玫瑰花6朵，沸水冲泡，疏肝理气',
-      avoid: '少生气，忌情绪过度波动，避免熬夜'
+      avoid: '少生气，建议保持心情平和，避免熬夜'
     },
     pi: {
       title: '脾胃虚寒食疗方案',
@@ -834,7 +834,7 @@ function tcmAnalyze(symptoms) {
         '莲子芡实粥：健脾止泻，固肾涩精'
       ],
       tea: '陈皮红枣茶：陈皮6g+红枣5枚，健脾温中',
-      avoid: '忌生冷寒凉，规律饮食，细嚼慢咽'
+      avoid: '建议少食生冷寒凉，规律饮食，细嚼慢咽'
     }
   };
 
@@ -845,7 +845,7 @@ function tcmAnalyze(symptoms) {
       ${plan.items.map(function(item) { return '<li>' + item + '</li>'; }).join('')}
     </ul>
     <p style="margin-top:10px;"><strong>日常代茶饮：</strong>${plan.tea}</p>
-    <p style="margin-top:10px;"><strong>饮食禁忌：</strong>${plan.avoid}</p>
+    <p style="margin-top:10px;"><strong>少碰为佳：</strong>${plan.avoid}</p>
     <div class="tip-box">
       💡 <strong>温馨提示：</strong>食疗调理需坚持4-8周方可见效。药食同源为温和养护，切勿急于求成。如服用后有不适，请立即停止并咨询专业人士。
     </div>
@@ -855,8 +855,8 @@ function tcmAnalyze(symptoms) {
   var lifeHtml = `
     <p><strong>① 睡眠作息</strong></p>
     <p style="color:#666;">固定22:30前入睡，6:30-7:00起床；午休15-20分钟；睡前1小时不看手机。</p>
-    <p style="margin-top:12px;"><strong>② 情绪疏导</strong></p>
-    <p style="color:#666;">保持心情舒畅，可通过深呼吸、冥想、散步等方式释放压力；避免过度思虑和情绪波动。</p>
+    <p style="margin-top:12px;"><strong>② 情绪养护</strong></p>
+    <p style="color:#666;">心情好是最好的养生。可试试深呼吸、冥想、散步——哪怕每天只花10分钟，效果也会让你惊喜。</p>
     <p style="margin-top:12px;"><strong>③ 运动建议</strong></p>
     <p style="color:#666;">每日30分钟中等强度运动（快走、慢跑、太极拳、八段锦），避免久坐超过1小时。</p>
     <p style="margin-top:12px;"><strong>④ 穴位按摩</strong></p>
@@ -875,7 +875,7 @@ function tcmAnalyze(symptoms) {
     <p style="margin-top:10px;"><strong>【就医建议】</strong></p>
     <p style="color:#666;">建议前往正规中医医院，由执业中医师进行系统辨证，必要时配合检查明确诊断后再制定针对性治疗方案。</p>
     <div class="tip-box">
-      ⚠️ <strong>重要提示：</strong>本内容仅为药食同源养生科普，不能替代医师诊断与临床治疗。身体持续不适请及时线下就医，切勿延误病情。
+      ⚠️ <strong>温馨提醒：</strong>本测评仅供参考。养生调理贵在坚持，如持续不适请咨询专业人士。
     </div>
   `;
 
